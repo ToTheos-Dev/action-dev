@@ -57,7 +57,8 @@ async function downloadFile(url, outputDir = '.') {
     const outputPath = path_1.default.join(outputDir, fileName);
     const tmpPath = outputPath + '.tmp';
     await fs.promises.mkdir(outputDir, { recursive: true });
-    const res = await fetch(url, { redirect: 'follow' });
+    const signal = AbortSignal.timeout(30000);
+    const res = await fetch(url, { redirect: 'follow', signal });
     if (!res.ok || !res.body) {
         throw new Error(`Failed to download file: ${res.status} ${res.statusText}`);
     }
